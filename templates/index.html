@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Генератор Moodle XML</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.1);
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:20px;
+}
+
+.xmlbox{
+    height:300px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Генератор Moodle XML</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Текст лекции</label>
+
+<textarea
+name="lecture_text"
+rows="10"
+placeholder="Вставьте текст лекции сюда..."
+></textarea>
+
+<label>Количество вопросов</label>
+
+<input
+type="number"
+name="count"
+value="5"
+>
+
+<label>Сложность</label>
+
+<select name="difficulty">
+<option>Лёгкий</option>
+<option>Средний</option>
+<option>Сложный</option>
+</select>
+
+<label>Тип вопросов</label>
+
+<select name="question_type">
+<option value="single">Один правильный ответ</option>
+<option value="multiple">Несколько правильных ответов</option>
+<option value="matching">Сопоставление</option>
+<option value="truefalse">Верно / Неверно</option>
+</select>
+
+<label>Модель ИИ</label>
+
+<select name="model">
+<option>gpt-5.5</option>
+<option>claude-opus-4-7</option>
+<option>claude-opus-4-6</option>
+<option>claude-sonnet-4-6</option>
+<option>gemini-3.1-pro</option>
+</select>
+
+<button type="submit">
+Сгенерировать XML
+</button>
+
+<div class="result">
+
+<h3>Результат</h3>
+
+<textarea
+class="xmlbox"
+readonly
+>{{ xml_result }}</textarea>
+
+<br><br>
+
+<a href="/download/">
+<button type="button">
+Скачать XML
+</button>
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

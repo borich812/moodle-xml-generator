@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Регистрация</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+name="username"
+placeholder="Логин"
+>
+
+<input
+type="password"
+name="password"
+placeholder="Пароль"
+>
+
+<button type="submit">
+Зарегистрироваться
+</button>
+
+</form>
+
+</body>
+</html>
